@@ -1,0 +1,49 @@
+{
+  "data_dir": "data",
+  "models_dir": "models",
+  "output_dir": "output",
+  "scraping": {
+    "max_frames": 1000,
+    "sources": [
+      {
+        "name": "public_feed_1",
+        "url": "https://example.com/feed1",
+        "type": "stream"
+      }
+    ],
+    "respect_robots_txt": true,
+    "delay_between_requests": 5
+  },
+  "generation": {
+    "num_images": 100,
+    "batch_size": 8,
+    "epochs": 10,
+    "latent_dim": 512,
+    "image_size": 256,
+    "grotesque_params": {
+      "distortion_weight": 0.5,
+      "color_aberration_weight": 0.3,
+      "noise_weight": 0.2,
+      "glitch_probability": 0.5
+    }
+  },
+  "detection": {
+    "batch_size": 16,
+    "epochs": 20,
+    "threshold": 0.5,
+    "anomaly_patterns": {
+      "glitch_lines": true,
+      "color_aberration": true,
+      "unnatural_edges": true,
+      "texture_artifacts": true,
+      "temporal_inconsistency": false
+    },
+    "yolo_model": "yolov8n.pt"
+  },
+  "visualization": {
+    "save_visualizations": true,
+    "max_visualizations": 50,
+    "figure_size": [15, 10],
+    "dpi": 300
+  }
+}
